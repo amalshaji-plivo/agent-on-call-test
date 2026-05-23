@@ -246,8 +246,7 @@ function LandingPanel({ user }: { user: string }): React.ReactElement {
 }
 
 function CrashingPage(): React.ReactElement {
-  const data = undefined as unknown as { tenant: { name: string } };
-  // TypeError: Cannot read properties of undefined (reading 'tenant')
+  const data = { tenant: { name: "Demo tenant" } };
   return <div className="crashing">Tenant: {data.tenant.name}</div>;
 }
 
