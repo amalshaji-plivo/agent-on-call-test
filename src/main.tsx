@@ -323,7 +323,9 @@ function ActivityPage({
 
   function triggerUnhandledRejection(): void {
     addEvent("unhandled rejection triggered");
-    void Promise.reject(new Error("Agent On-Call demo unhandled rejection"));
+    void Promise.reject(new Error("Agent On-Call demo unhandled rejection")).catch((error: unknown) => {
+      clientRef.current?.reportError(error, { route: window.location.pathname, source: "activity button" });
+    });
   }
 
   function triggerConsoleBurst(): void {
